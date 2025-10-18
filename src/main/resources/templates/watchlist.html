@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title> Stock Watchlist</title>
+</head>
+<body>
+<h1>My Watchlist</h1>
+<p><a th:href="@{/stocks/add}">+ Add New Stock to Watchlist</a></p>
+
+<h2>Alerts & Reports</h2>
+<div th:each="item : ${watchlistItems}">
+    <p th:if="${item.stock.currentPrice >= item.targetPrice}" style="color: red; font-weight: bold;">
+        ALERT: <span th:text="${item.stock.symbol}"></span> has hit your target price of <span th:text="${item.targetPrice}"></span>! (Current: <span th:text="${item.stock.currentPrice}"></span>)
+    </p>
+</div>
+
+<p>Total Stocks being tracked: <span th:text="${watchlistItems.size()}"></span></p>
+
+<h2>Tracked Stocks</h2>
+<div th:if="${watchlistItems.isEmpty()}">
+    <p>Your watchlist is currently empty. Add some stocks!</p>
+</div>
+
+<table th:unless="${watchlistItems.isEmpty()}" border="1">
+    <thead>
+    <tr>
+        <th>Symbol</th>
+        <th>Current Price</th>
+        <th>Target Price</th>
+        <th>Notes</th>
+        <th>Added Date</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${watchlistItems}">
+        <td th:text="${item.stock.symbol}">AAPL</td>
+        <td th:text="${item.stock.currentPrice}">150.00</td>
+
+        <td th:text="${item.targetPrice}">160.00</td>
+        <td th:text="${item.notes}">Watching reason</td>
+        <td th:text="${#temporals.format(item.addedDate, 'yyyy-MM-dd')}">2025-10-16</td>
+
+        <td>
+            <a th:href="@{/watchlist/delete/{id}(id=${item.watchlistId})}">Remove</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

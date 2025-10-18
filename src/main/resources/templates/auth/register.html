@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+</head>
+<body>
+<h1>Register for Stock Watchlist</h1>
+
+<form th:action="@{/users/register}" th:object="${user}" method="post">
+
+    <div>
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" th:field="*{name}" required>
+    </div>
+
+    <div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" th:field="*{email}" required>
+    </div>
+
+    <div>
+        <label for="contactNo">Contact No:</label>
+        <input type="text" id="contactNo" th:field="*{contactNo}">
+    </div>
+
+    <div>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+    </div>
+
+    <button type="submit">Register</button>
+    <p>Already have an account? <a th:href="@{/login}">Login here</a></p>
+</form>
+</body>
+</html>

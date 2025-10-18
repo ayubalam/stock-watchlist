@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Stock to Watchlist</title>
+</head>
+<body>
+<h1>Add a Stock to Your Watchlist</h1>
+
+<form th:action="@{/watchlist/add}" th:object="${watchlistItem}" method="post">
+
+    <div>
+        <label for="stock">Select Stock:</label>
+        <select id="stock" name="stockId" required>
+            <option value="">-- Select Stock Symbol --</option>
+            <option th:each="stock : ${availableStocks}"
+                    th:value="${stock.stockId}"
+                    th:text="${stock.symbol + ' - ' + stock.name}">
+            </option>
+        </select>
+    </div>
+
+    <div>
+        <label for="targetPrice">Target Price:</label>
+        <input type="number" step="0.01" id="targetPrice" th:field="*{targetPrice}" placeholder="150.00">
+    </div>
+
+    <div>
+        <label for="notes">Notes:</label>
+        <textarea id="notes" th:field="*{notes}" rows="3" placeholder="Reason for tracking..."></textarea>
+    </div>
+
+    <button type="submit">Add to Watchlist</button>
+    <p><a th:href="@{/watchlist}">Back to Watchlist</a></p>
+</form>
+</body>
+</html>
